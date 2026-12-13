@@ -1,0 +1,171 @@
+-- ============================================================
+-- Povoamento (INSERT) - Modelo 1 - Biblioteca
+-- Aluno: Lucas Daniel Cunha dos Santos
+-- Disciplina: Banco de Dados I (CEUB)
+-- ============================================================
+-- Dados fictícios gerados com apoio de IA (Claude). A consulta de
+-- conferência no final do arquivo mostra as contagens e confirma
+-- as cardinalidades mínimas do modelo conceitual.
+
+-- 01_biblioteca.sql.
+
+-- Limpa as tabelas e reinicia os SERIAL (ids voltam a começar em 1).
+-- Assim o script pode ser executado mais de uma vez sem quebrar as FKs.
+TRUNCATE TABLE livros, autores, editoras RESTART IDENTITY CASCADE;
+
+-- Tabelas pai primeiro: editoras e autores
+INSERT INTO editoras (nome) VALUES
+    ('Companhia das Letras'),
+    ('Editora Record'),
+    ('Editora Rocco'),
+    ('Editora Ática'),
+    ('Editora Globo'),
+    ('Editora Nova Fronteira'),
+    ('L&PM Editores'),
+    ('Editora Martins Fontes'),
+    ('Editora Intrínseca'),
+    ('Editora José Olympio');
+
+INSERT INTO autores (nome) VALUES
+    ('Machado de Assis'),
+    ('Clarice Lispector'),
+    ('Jorge Amado'),
+    ('Graciliano Ramos'),
+    ('Guimarães Rosa'),
+    ('Carlos Drummond de Andrade'),
+    ('Cecília Meireles'),
+    ('José de Alencar'),
+    ('Lima Barreto'),
+    ('Aluísio Azevedo'),
+    ('Raul Pompeia'),
+    ('Rachel de Queiroz'),
+    ('Érico Veríssimo'),
+    ('Lygia Fagundes Telles'),
+    ('Paulo Coelho'),
+    ('Ariano Suassuna'),
+    ('Monteiro Lobato'),
+    ('Cora Coralina'),
+    ('Conceição Evaristo'),
+    ('Itamar Vieira Junior'),
+    ('Gabriel García Márquez'),
+    ('George Orwell'),
+    ('J. R. R. Tolkien'),
+    ('Agatha Christie'),
+    ('Jane Austen'),
+    ('Franz Kafka'),
+    ('Antoine de Saint-Exupéry'),
+    ('Fiódor Dostoiévski'),
+    ('Isaac Asimov'),
+    ('Ray Bradbury');
+
+-- Tabela filha: cada livro tem 1 editora e 1 autor (ids existentes)
+-- Todo autor tem pelo menos um livro (cardinalidade (1,N) do modelo)
+INSERT INTO livros (titulo, ano, id_editora, id_autor) VALUES
+    ('Helena', 1876, 3, 1),
+    ('Memórias Póstumas de Brás Cubas', 1881, 10, 1),
+    ('Quincas Borba', 1891, 2, 1),
+    ('Dom Casmurro', 1899, 5, 1),
+    ('Esaú e Jacó', 1904, 2, 1),
+    ('Memorial de Aires', 1908, 8, 1),
+    ('Perto do Coração Selvagem', 1943, 8, 2),
+    ('Laços de Família', 1960, 8, 2),
+    ('A Paixão Segundo G.H.', 1964, 7, 2),
+    ('Água Viva', 1973, 4, 2),
+    ('A Hora da Estrela', 1977, 2, 2),
+    ('Capitães da Areia', 1937, 8, 3),
+    ('Terras do Sem Fim', 1943, 1, 3),
+    ('Gabriela, Cravo e Canela', 1958, 7, 3),
+    ('Dona Flor e Seus Dois Maridos', 1966, 7, 3),
+    ('Tieta do Agreste', 1977, 10, 3),
+    ('São Bernardo', 1934, 1, 4),
+    ('Angústia', 1936, 8, 4),
+    ('Vidas Secas', 1938, 5, 4),
+    ('Memórias do Cárcere', 1953, 4, 4),
+    ('Sagarana', 1946, 10, 5),
+    ('Corpo de Baile', 1956, 2, 5),
+    ('Grande Sertão: Veredas', 1956, 6, 5),
+    ('Primeiras Estórias', 1962, 1, 5),
+    ('Alguma Poesia', 1930, 1, 6),
+    ('Sentimento do Mundo', 1940, 1, 6),
+    ('A Rosa do Povo', 1945, 9, 6),
+    ('Claro Enigma', 1951, 1, 6),
+    ('Viagem', 1939, 7, 7),
+    ('Vaga Música', 1942, 4, 7),
+    ('Romanceiro da Inconfidência', 1953, 7, 7),
+    ('O Guarani', 1857, 1, 8),
+    ('Lucíola', 1862, 9, 8),
+    ('Iracema', 1865, 4, 8),
+    ('Senhora', 1875, 8, 8),
+    ('Recordações do Escrivão Isaías Caminha', 1909, 8, 9),
+    ('Triste Fim de Policarpo Quaresma', 1915, 9, 9),
+    ('Clara dos Anjos', 1948, 4, 9),
+    ('O Mulato', 1881, 6, 10),
+    ('Casa de Pensão', 1884, 4, 10),
+    ('O Cortiço', 1890, 4, 10),
+    ('O Ateneu', 1888, 8, 11),
+    ('O Quinze', 1930, 5, 12),
+    ('As Três Marias', 1939, 1, 12),
+    ('Dôra, Doralina', 1975, 7, 12),
+    ('Clarissa', 1933, 9, 13),
+    ('Olhai os Lírios do Campo', 1938, 2, 13),
+    ('O Tempo e o Vento', 1949, 3, 13),
+    ('Incidente em Antares', 1971, 5, 13),
+    ('Ciranda de Pedra', 1954, 2, 14),
+    ('Verão no Aquário', 1963, 6, 14),
+    ('As Meninas', 1973, 9, 14),
+    ('O Diário de um Mago', 1987, 7, 15),
+    ('O Alquimista', 1988, 9, 15),
+    ('Brida', 1990, 4, 15),
+    ('Veronika Decide Morrer', 1998, 5, 15),
+    ('Onze Minutos', 2003, 5, 15),
+    ('Auto da Compadecida', 1955, 10, 16),
+    ('Romance d''A Pedra do Reino', 1971, 8, 16),
+    ('Reinações de Narizinho', 1931, 9, 17),
+    ('Caçadas de Pedrinho', 1933, 7, 17),
+    ('O Sítio do Picapau Amarelo', 1939, 10, 17),
+    ('A Chave do Tamanho', 1942, 1, 17),
+    ('Poemas dos Becos de Goiás e Estórias Mais', 1965, 8, 18),
+    ('Ponciá Vicêncio', 2003, 4, 19),
+    ('Becos da Memória', 2006, 7, 19),
+    ('Olhos d''água', 2014, 7, 19),
+    ('Torto Arado', 2019, 3, 20),
+    ('Cem Anos de Solidão', 1967, 6, 21),
+    ('Crônica de uma Morte Anunciada', 1981, 9, 21),
+    ('O Amor nos Tempos do Cólera', 1985, 6, 21),
+    ('Dias na Birmânia', 1934, 2, 22),
+    ('A Revolução dos Bichos', 1945, 8, 22),
+    ('1984', 1949, 9, 22),
+    ('O Hobbit', 1937, 2, 23),
+    ('A Sociedade do Anel', 1954, 3, 23),
+    ('As Duas Torres', 1954, 9, 23),
+    ('O Retorno do Rei', 1955, 7, 23),
+    ('O Silmarillion', 1977, 6, 23),
+    ('O Assassinato de Roger Ackroyd', 1926, 8, 24),
+    ('Assassinato no Expresso do Oriente', 1934, 1, 24),
+    ('Os Crimes ABC', 1936, 8, 24),
+    ('Morte no Nilo', 1937, 1, 24),
+    ('E Não Sobrou Nenhum', 1939, 5, 24),
+    ('Razão e Sensibilidade', 1811, 10, 25),
+    ('Orgulho e Preconceito', 1813, 10, 25),
+    ('Emma', 1815, 10, 25),
+    ('A Metamorfose', 1915, 7, 26),
+    ('O Processo', 1925, 3, 26),
+    ('O Castelo', 1926, 3, 26),
+    ('O Pequeno Príncipe', 1943, 9, 27),
+    ('Memórias do Subsolo', 1864, 4, 28),
+    ('Crime e Castigo', 1866, 1, 28),
+    ('O Idiota', 1869, 4, 28),
+    ('Os Irmãos Karamázov', 1880, 9, 28),
+    ('Eu, Robô', 1950, 9, 29),
+    ('Fundação', 1951, 4, 29),
+    ('Fundação e Império', 1952, 7, 29),
+    ('O Fim da Eternidade', 1955, 9, 29),
+    ('Crônicas Marcianas', 1950, 6, 30),
+    ('Fahrenheit 451', 1953, 10, 30);
+
+-- Conferência: contagens e cardinalidades (colunas "violações" devem ser 0)
+SELECT 'editoras' AS tabela, COUNT(*) AS total FROM editoras
+UNION ALL SELECT 'autores', COUNT(*) FROM autores
+UNION ALL SELECT 'livros', COUNT(*) FROM livros
+UNION ALL SELECT 'violação: autor sem livro', COUNT(*) FROM autores a
+          WHERE NOT EXISTS (SELECT 1 FROM livros l WHERE l.id_autor = a.id_autor);
